@@ -25,8 +25,8 @@ ApplicationWindow {
     property int ctlw: 0                    // byte сигналы управления на ВУ см.PsTechEE
     property int diagnw: 0                  // word диагностики неисправностей
     property real blockw: 0                 // dword признаки запретов
-    property string diagnd: "descr"
-    property string blockd: "descr"
+    property string diagns: "descr"
+    property string blocks: "descr"
     property real load: 0.0              // Токовая загрузка
     property real nominalLoad: 100.0     // Номинальная загрузка
     property real worktime: 0            //ч
@@ -49,8 +49,8 @@ ApplicationWindow {
             ctlw = newData.ctlw !== undefined ? newData.ctlw : ctlw;
             diagnw = newData.diagnw !== undefined ? newData.diagnw : diagnw;
             blockw = newData.blockw !== undefined ? newData.blockw : blockw;
-            diagnd = newData.diagnd !== undefined ? newData.diagnd : diagnd;
-            blockd = newData.blockd !== undefined ? newData.blockd : blockd;
+            diagns = newData.diagns !== undefined ? newData.diagns : diagns;
+            blocks = newData.blocks !== undefined ? newData.blocks : blocks;
             load = newData.load !== undefined ? newData.load : load;
             worktime = newData.worktime !== undefined ? newData.worktime : worktime;
             unit = newData.unit !== undefined ? newData.unit : unit;
@@ -527,7 +527,7 @@ ApplicationWindow {
                                 color: "#333333"
                             }
                             Label {
-                                text: diagnd
+                                text: diagns
                                 font.pixelSize: 12
                                 font.family: "monospace"
                                 color: "#333333"
@@ -568,7 +568,7 @@ ApplicationWindow {
                                 color: "#333333"
                             }
                             Label {
-                                text: blockd
+                                text: blocks
                                 font.pixelSize: 12
                                 font.family: "monospace"
                                 color: "#333333"

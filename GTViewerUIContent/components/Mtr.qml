@@ -17,7 +17,7 @@ Rectangle {
     property string type: "MTR"
     property string name: "Вентилятор"
     property string symbol: "В1"
-    property bool running: true
+    property bool running: false
     property bool block: false
     property bool fault: false
     property int mode: 25   //enum фактический режим управления см.PsTechEE
@@ -25,8 +25,8 @@ Rectangle {
     property int ctlw: 25   //byte сигналы управления на ВУ см.PsTechEE
     property int diagnw: 25 //word диагностика неисправностей см.PsTechEE
     property real blockw: 25 //dword признаки запретов см.PsTechEE (int в qml это 64х битные числа)
-    property string diagnd: "descr"
-    property string blockd: "descr"
+    property string diagns: "descr"
+    property string blocks: "descr"
     property real load: 20.0
     property real nominalLoad: 100.0
     property real worktime: 25   //ч

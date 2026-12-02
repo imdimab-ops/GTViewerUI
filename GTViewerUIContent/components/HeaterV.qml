@@ -17,7 +17,7 @@ Rectangle {
     property string type: "MTR"
     property string name: "Нагреватель"
     property string symbol: "H1"
-    property bool running: true
+    property bool running: false
     property bool block: false
     property bool fault: false
     property int mode: 25   //enum фактический режим управления см.PsTechEE
@@ -25,8 +25,8 @@ Rectangle {
     property int ctlw: 25   //byte сигналы управления на ВУ см.PsTechEE
     property int diagnw: 25 //word диагностика неисправностей см.PsTechEE
     property real blockw: 25 //dword признаки запретов см.PsTechEE (int в qml это 64х битные числа)
-    property string diagnd: "descr"
-    property string blockd: "descr"
+    property string diagns: "descr"
+    property string blocks: "descr"
     property real load: 20.0
     property real nominalLoad: 100.0
     property real worktime: 25   //ч
@@ -37,6 +37,7 @@ Rectangle {
     property double valrotation: 0    // угол поворота зигзага 0 - вертикально, 90 - горизонтально и т.д.
     property bool exist_freq: true    // Наличие датчика тока/частоты true - есть, false - нету
     property bool addTag: false       // True - тег добавлен на график, false - нет
+    property bool wavesdirection: false       // True - вправо, false - влево
 
     signal emitAddToChart(var data)
     signal clicked()
@@ -59,6 +60,7 @@ Rectangle {
     readonly property color _activeColor: "#3ab842"
     readonly property color _idleColor: "#ffA000"
     readonly property color _faultColor: "#ff0000"
+    readonly property color _wavesColor: "#ff0000"
     readonly property color _blockColor: "#9e9e9e"
 
     function _statusColor() {
@@ -229,8 +231,101 @@ Rectangle {
                                     ctx.lineTo(width/2, height*(21/24))       // центр-низ
                                     ctx.lineTo(width/2, height*(23/24))
                                     ctx.strokeStyle = root._statusColor()
-                                    ctx.lineWidth = 2
+                                    ctx.lineWidth = root._statusColor() === root._activeColor ? 4 : 2   // Изменение толщины линии при состоянии "Включен" 2026_11_25 by Terayon
                                     ctx.stroke()
+                                }
+                            }
+                        }
+
+
+                        // "Волны" тепла при включенном нагревателе (навправление в интерфейсе) - 2026_11_25 by Terayon
+                        Item {
+                            id: heatWaves
+                            width: 10
+                            height: parent.height
+                            x: root.wavesDirection ? parent.width : -10
+
+                            visible: root._statusColor() === root._activeColor
+
+                            property real phase: 0
+                            NumberAnimation on phase {
+                                from: 0
+                                to: Math.PI * 4
+                                duration: 2800
+                                loops: Animation.Infinite
+                                running: root._statusColor() === root._activeColor
+                            }
+
+                            Repeater {
+                                model : 9
+                                delegate: Canvas {
+                                    id: waveCanvas
+                                    width: heatWaves.width
+                                    height: (heatWaves.height / 10) * 2
+                                    x: 0
+                                    y: heatWaves.height - (heatWaves.height / 10) * (index + 1) - height / 2
+
+                                    property real ph: heatWaves.phase + index * 0.15
+                                    property real amp: Math.min((heatWaves.height / 10) * 0.2, 4)
+                                    property bool dir: root.wavesdirection
+
+                                    onPhChanged: requestPaint()
+                                    onVisibleChanged: if (visible) requestPaint()
+
+                                    onPaint: {
+                                        if (!visible) return;
+
+                                        var ctx = getContext("2d");
+                                        ctx.clearRect(0, 0, width, height);
+
+                                        var c = root._wavesColor;
+                                        var r = Math.round(c.r * 255);
+                                        var g = Math.round(c.g * 255);
+                                        var b = Math.round(c.b * 255);
+                                        var rgba = function(a) {
+                                            return "rgba(" + r + "," + g + "," + b + "," + a + ")";
+                                        };
+
+                                        var grad = ctx.createLinearGradient(0, 0, width, 0);
+                                        if (!dir){
+                                            grad.addColorStop(0.99, rgba(0.95));
+                                            grad.addColorStop(0.75, rgba(0.75));
+                                            grad.addColorStop(0.50, rgba(0.55));
+                                            grad.addColorStop(0.25, rgba(0.25));
+                                            grad.addColorStop(0.0, rgba(0.0));
+                                        }
+                                        else
+                                        {
+                                            grad.addColorStop(0.0, rgba(0.95));
+                                            grad.addColorStop(0.25, rgba(0.75));
+                                            grad.addColorStop(0.50, rgba(0.55));
+                                            grad.addColorStop(0.75, rgba(0.25));
+                                            grad.addColorStop(0.99, rgba(0.0));
+                                        }
+
+                                        ctx.strokeStyle = grad;
+                                        ctx.lineWidth   = 2.5;
+                                        ctx.lineCap     = "round";
+
+                                        var yMid = height / 2;
+
+                                        ctx.beginPath();
+
+                                        for (var x = 0; x <= width; x += 1) {
+                                            var t = x / width;
+                                            var envelope = Math.sin(t * Math.PI);
+
+                                            var y = yMid
+                                                  + Math.sin(t * Math.PI * 2 + ph) * amp * envelope
+                                                  + Math.sin(t * Math.PI * 4 - ph * 1.3) * amp * 0.15 * envelope;
+
+                                            if (x === 0) ctx.moveTo(x, y);
+                                            else         ctx.lineTo(x, y);
+                                        }
+
+                                        ctx.stroke();
+
+                                    }
                                 }
                             }
                         }
