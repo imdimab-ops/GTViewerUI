@@ -21,13 +21,13 @@ ApplicationWindow {
     property bool fault: false              // Неисправность
     property int mode: 0                    // Фактический режим управления (enum PsTechEE)
     property int state: 0                   // Состояние (enum PsTechEE)
-    property int ctlw: 0                    // byte сигналы управления на ВУ см.PsTechEE
+    property int rqst: 0                  // byte сигналы управления на ВУ см.PsTechEE
     property int diagnw: 0                  // word диагностики неисправностей
     property real blockw: 0                 // dword признаки запретов
-    property string diagns: "descr"
-    property string blocks: "descr"
-    property real load: 0.0              // Токовая загрузка
-    property real nominalLoad: 100.0     // Номинальная загрузка
+    property string diagns: "diagns"
+    property string blocks: "blocks"
+    property real pi: 0.0               // Токовая загрузка
+    property real nominalPi: 100.0      // Номинальная загрузка
     property real timeout: 0            // оставшееся контрольное время хода, трогания, затяга или реверса, с
     property string unit: "%"               // Единицы измерения
     property string description: "descr"
@@ -44,12 +44,12 @@ ApplicationWindow {
             fault = newData.fault !== undefined ? newData.fault : fault;
             mode = newData.mode !== undefined ? newData.mode : mode;
             state = newData.state !== undefined ? newData.state : state;
-            ctlw = newData.ctlw !== undefined ? newData.ctlw : ctlw;
+            rqst = newData.rqst !== undefined ? newData.rqst : rqst;
             diagnw = newData.diagnw !== undefined ? newData.diagnw : diagnw;
             blockw = newData.blockw !== undefined ? newData.blockw : blockw;
             diagns = newData.diagns !== undefined ? newData.diagns : diagns;
             blocks = newData.blocks !== undefined ? newData.blocks : blocks;
-            load = newData.load !== undefined ? newData.load : load;
+            pi = newData.pi !== undefined ? newData.pi : pi;
             timeout = newData.timeout !== undefined ? newData.timeout : timeout;
             unit = newData.unit !== undefined ? newData.unit : unit;
             description = newData.description !== undefined ? newData.description : description;
@@ -231,7 +231,7 @@ ApplicationWindow {
                                     spacing: 5
 
                                     Text {
-                                        text: load.toFixed(1)
+                                        text: pi.toFixed(1)
                                         font.pixelSize: 28
                                         font.bold: true
                                         color: _getStatusColor()
@@ -266,8 +266,8 @@ ApplicationWindow {
                                     color: "#EEEEEE"
 
                                     Rectangle {
-                                        width: nominalLoad > 0
-                                               ? Math.max(0, Math.min(parent.width * (load / nominalLoad), parent.width))
+                                        width: nominalPi > 0
+                                               ? Math.max(0, Math.min(parent.width * (pi / nominalPi), parent.width))
                                                : 0
                                         height: parent.height
                                         radius: 6
@@ -289,7 +289,7 @@ ApplicationWindow {
                                     }
 
                                     Text {
-                                        text: nominalLoad.toFixed(0)
+                                        text: nominalPi.toFixed(0)
                                         font.pixelSize: 9
                                         color: "#999999"
                                         Layout.alignment: Qt.AlignRight
@@ -522,7 +522,7 @@ ApplicationWindow {
                     }
                     Item {}
 
-                    // Строка 7 — ctlw
+                    // Строка 7 — rqst
                     Label {
                         text: "Сигналы управления:"
                         font.pixelSize: 12
@@ -543,19 +543,19 @@ ApplicationWindow {
                         }
                         ColumnLayout {
                             Label {
-                                text: "dec: " + ctlw
+                                text: "dec: " + rqst
                                 font.pixelSize: 12
                                 font.family: "monospace"
                                 color: "#333333"
                             }
                             Label {
-                                text: "bits: " +  Logic.wordsToBitsToString(ctlw, 8)
+                                text: "bits: " +  Logic.wordsToBitsToString(rqst, 8)
                                 font.pixelSize: 12
                                 font.family: "monospace"
                                 color: "#333333"
                             }
                             Label {
-                                text: Logic.getCtlwText(passportWindow)
+                                text: Logic.getRqstText(passportWindow)
                                 font.pixelSize: 12
                                 font.family: "monospace"
                                 color: "#333333"

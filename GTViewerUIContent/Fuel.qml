@@ -313,7 +313,7 @@ Item {
                     symbol: "XY401"
                     Component.onCompleted: Logic.registerComponent(this)
                     scale: 1.00
-                    load: 0.0
+                    pi: 0.0
                     exist_freq: false
                 }
                 VLV {
@@ -321,7 +321,7 @@ Item {
                     symbol: "XY402"
                     Component.onCompleted: Logic.registerComponent(this)
                     scale: 1.00
-                    load: 0.0
+                    pi: 0.0
                     exist_freq: false
                 }
             }
@@ -338,7 +338,7 @@ Item {
                     symbol: "XY403"
                     Component.onCompleted: Logic.registerComponent(this)
                     scale: 1.00
-                    load: 0.0
+                    pi: 0.0
                     exist_freq: false
                 }
                 VLV_V {

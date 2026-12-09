@@ -25,8 +25,8 @@ ApplicationWindow {
     property int ctlw: 0                    // byte сигналы управления на ВУ см.PsTechEE
     property int diagnw: 0                  // word диагностики неисправностей
     property real blockw: 0                 // dword признаки запретов
-    property string diagns: "descr"
-    property string blocks: "descr"
+    property string diagns: "diagns"
+    property string blocks: "blocks"
     property real load: 0.0              // Токовая загрузка
     property real nominalLoad: 100.0     // Номинальная загрузка
     property real worktime: 0            //ч

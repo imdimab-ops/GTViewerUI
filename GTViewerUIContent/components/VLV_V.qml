@@ -20,13 +20,13 @@ Rectangle {
     property bool fault: false
     property int mode: 25   //enum фактический режим управления см.PsTechEE
     property int state: 0   //enum состояние см.PsTechEE
-    property int ctlw: 25   //byte (RQST_W - у VLV)сигналы управления на ВУ см.PsTechEE
+    property int rqst: 25   //byte (rqst - у VLV)сигналы управления на ВУ см.PsTechEE
     property int diagnw: 25 //word диагностика неисправностей см.PsTechEE
     property real blockw: 25 //dword признаки запретов см.PsTechEE (int в qml это 64х битные числа)
-    property string diagns: "descr"
-    property string blocks: "descr"
-    property real load: 0.0
-    property real nominalLoad: 100.0
+    property string diagns: "diagns"
+    property string blocks: "blocks"
+    property real pi: 0.0 //пололжение
+    property real nominalPi: 100.0
     property real timeout: 25   //для VLV_C2 (дискретный)
     property string timestamp: ""
     property string unit: "%"
@@ -389,8 +389,8 @@ Rectangle {
                             anchors.bottom: parent.bottom
                             anchors.left: parent.left
                             anchors.right: parent.right
-                            height: root.nominalLoad > 0
-                                    ? Math.max(0, Math.min(parent.height * (root.load / root.nominalLoad), parent.height))
+                            height: root.nominalPi > 0
+                                    ? Math.max(0, Math.min(parent.height * (root.load / root.nominalPi), parent.height))
                                     : 0
                             radius: 2
                             color: fault ? _faultColor :_OpenColor
@@ -404,7 +404,7 @@ Rectangle {
                         spacing: 0
 
                         Text {
-                            text: root.load.toFixed(1)
+                            text: root.pi.toFixed(1)
                             font.pixelSize: 10
                             font.bold: true
                             font.italic: false

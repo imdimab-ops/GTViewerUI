@@ -20,13 +20,13 @@ Rectangle {
     property bool fault: false
     property int mode: 25    //enum фактический режим управления см.PsTechEE
     property int state: 0    //enum состояние см.PsTechEE
-    property int ctlw: 0     //byte (RQST_W - у VLV)сигналы управления на ВУ см.PsTechEE
+    property int rqst: 0     //byte (rqst - у VLV)сигналы управления на ВУ см.PsTechEE
     property int diagnw: 25  //word диагностика неисправностей см.PsTechEE
     property real blockw: 25 //dword признаки запретов см.PsTechEE (int в qml это 64х битные числа)
-    property string diagns: "descr"
-    property string blocks: "descr"
-    property real load: 66.0
-    property real nominalLoad: 100.0
+    property string diagns: "diagns"
+    property string blocks: "blocks"
+    property real pi: 0.0 //пололжение
+    property real nominalPi: 100.0
     property real timeout: 25   //для VLV_C2 (дискретный)
     property string timestamp: ""
     property string unit: "%"
@@ -361,7 +361,7 @@ Rectangle {
             spacing: 2
 
             Text {
-                text: root.load.toFixed(1)
+                text: root.pi.toFixed(1)
                 font.pixelSize: 14
                 font.bold: true
                 font.italic: false
@@ -384,8 +384,8 @@ Rectangle {
                 color: "#d3d3d3"
                 Rectangle {
                     id: progressBar
-                    width: root.nominalLoad > 0
-                           ? Math.max(0, Math.min(parent.width * (root.load / root.nominalLoad), parent.width))
+                    width: root.nominalPi > 0
+                           ? Math.max(0, Math.min(parent.width * (root.load / root.nominalPi), parent.width))
                            : 0
                     height: parent.height
                     radius: 3

@@ -11,12 +11,12 @@ var _contextMenuInstance = null //экземпляр контекстного м
 var _propertyConfig = {
     mode: Number,
     state: Number,
-    ctlw: Number,
+    rqst: Number,
     diagnw: Number,
     blockw: Number,
     diagns: v => v,
     blocks: v => v,
-    load: Number, //сигнал положения задвижки
+    pi: Number, //сигнал положения задвижки
     timeout: Number, // оставшееся контрольное время хода, трогания, затяга или реверса, с
     timestamp: v => v,
     unit: v => v,
@@ -46,13 +46,13 @@ function _showPassport(obj, path) {
                                     fault: obj.fault,
                                     mode: obj.mode,
                                     state: obj.state,
-                                    ctlw: obj.ctlw,
+                                    rqst: obj.rqst,
                                     diagnw: obj.diagnw,
                                     blockw: obj.blockw,
                                     diagns: obj.diagns,
                                     blocks: obj.blocks,
-                                    load: obj.load,
-                                    nominalLoad: obj.nominalLoad,
+                                    pi: obj.pi,
+                                    nominalPi: obj.nominalPi,
                                     timeout: obj.timeout,
                                     timestamp: obj.timestamp,
                                     unit: obj.unit,
@@ -114,12 +114,12 @@ function updateData(obj, data) {
                                 fault: obj.fault,
                                 mode: obj.mode,
                                 state: obj.state,
-                                ctlw: obj.ctlw,
+                                rqst: obj.rqst,
                                 diagnw: obj.diagnw,
                                 blockw: obj.blockw,
                                 diagns: obj.diagns,
                                 blocks: obj.blocks,
-                                load: obj.load,
+                                pi: obj.pi,
                                 timeout: obj.timeout,
                                 timestamp: obj.timestamp,
                             })
@@ -227,11 +227,11 @@ function getModeText(obj) {
     }
 }
 
-function getCtlwText(obj) {
+function getRqstText(obj) {
     if (!obj) return "undefined"
-    /*bit0*/    if (obj.ctlw & 0x01) return "Команда «Закрыть»"
-    /*bit1*/    if (obj.ctlw & 0x02) return "Команда «Открыть»"
-    /*bit2*/    if (obj.ctlw & 0x04) return "Команда «Стоп»"
+    /*bit0*/    if (obj.rqst & 0x01) return "Команда «Закрыть»"
+    /*bit1*/    if (obj.rqst & 0x02) return "Команда «Открыть»"
+    /*bit2*/    if (obj.rqst & 0x04) return "Команда «Стоп»"
     return "unknown"
 }
 
